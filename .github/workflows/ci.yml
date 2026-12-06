@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run verify:upstream
+      - run: npm run pack:check
+      - name: pack contains upstream and license files
+        run: |
+          npm pack --dry-run 2>&1 | tee /tmp/pack.txt
+          grep -q "upstream/skills/humanize-korean/SKILL.md" /tmp/pack.txt
+          grep -q "upstream/UPSTREAM_COMMIT" /tmp/pack.txt
+          grep -q "LICENSE" /tmp/pack.txt
+          grep -q "NOTICE" /tmp/pack.txt
