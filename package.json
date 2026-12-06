@@ -1,0 +1,39 @@
+{
+  "name": "opencode-humanize-korean",
+  "version": "2.4.8-1",
+  "description": "OpenCode port of the humanize-korean skill: remove Korean AI-writing tells with the upstream light/standard/heavy pipeline.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "upstream",
+    "scripts",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "verify:upstream": "bash scripts/verify-upstream.sh",
+    "pack:check": "npm pack --dry-run"
+  },
+  "humanizeUpstream": {
+    "repo": "epoko77-ai/im-not-ai",
+    "version": "2.4.8",
+    "commit": "e9793d75a584169108906ee5f7332b27898efef4"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

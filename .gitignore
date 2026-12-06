@@ -1,0 +1,7 @@
+node_modules/
+_workspace/
+*.tgz
+coverage/
+__pycache__/
+*.pyc
+.DS_Store
