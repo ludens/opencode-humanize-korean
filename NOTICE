@@ -1,0 +1,25 @@
+opencode-humanize-korean
+Unofficial OpenCode port of the humanize-korean skill.
+
+Upstream
+- Repository: https://github.com/epoko77-ai/im-not-ai
+- Version: 2.4.8
+- Commit: e9793d75a584169108906ee5f7332b27898efef4
+- License: MIT (see LICENSE and upstream/LICENSE)
+
+What is vendored
+- upstream/LICENSE (verbatim)
+- upstream/skills/humanize-korean/ (SKILL.md, references, runtime metrics modules)
+- upstream/agents/humanize-monolith.md, humanize-diagnostician.md, humanize-finalizer.md
+- upstream/scripts/ runtime scripts and their local modules
+
+Changes made by this port
+- Added an OpenCode V2 server plugin (src/) that registers the three agents, the
+  humanize-korean skill, the /humanize-korean command, and humanize_* tools.
+- Agent and skill prompts are adapted at runtime: OpenCode tool names are mapped,
+  ${CLAUDE_SKILL_DIR} and ${SKILL_ROOT} are substituted with installed paths, and
+  direct Python script instructions are redirected to the humanize_* tools.
+- Vendored upstream files are not edited.
+
+This project is not affiliated with or endorsed by the upstream author.
+"humanize-korean" is the upstream skill name.
