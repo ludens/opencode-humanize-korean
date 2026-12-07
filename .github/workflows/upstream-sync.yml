@@ -1,0 +1,92 @@
+name: Upstream sync
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # 09:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: true
+
+env:
+  UPSTREAM_REPO: https://github.com/epoko77-ai/im-not-ai
+  SYNC_BRANCH: chore/upstream-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check upstream
+        id: upstream
+        run: |
+          LATEST="$(git ls-remote "$UPSTREAM_REPO" HEAD | cut -f1)"
+          if [[ ! "$LATEST" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "invalid upstream commit: $LATEST" >&2
+            exit 1
+          fi
+          CURRENT="$(node -p "require('./package.json').humanizeUpstream.commit")"
+          if [ "$LATEST" = "$CURRENT" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "upstream already at $LATEST"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "commit=$LATEST" >> "$GITHUB_OUTPUT"
+            echo "upstream $CURRENT -> $LATEST"
+          fi
+
+      - name: Vendor upstream
+        if: steps.upstream.outputs.changed == 'true'
+        env:
+          UPSTREAM_COMMIT: ${{ steps.upstream.outputs.commit }}
+        run: ./scripts/update-upstream.sh "$UPSTREAM_COMMIT"
+
+      - name: Sync metadata
+        if: steps.upstream.outputs.changed == 'true'
+        run: node scripts/sync-upstream-metadata.ts
+
+      - name: Verify
+        if: steps.upstream.outputs.changed == 'true'
+        run: |
+          npm test
+          npm run typecheck
+          npm run verify:upstream
+          npm run pack:check
+
+      - name: Open or update pull request
+        if: steps.upstream.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(node -p "require('./package.json').humanizeUpstream.version")"
+          COMMIT="$(node -p "require('./package.json').humanizeUpstream.commit")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$SYNC_BRANCH"
+          git add upstream package.json package-lock.json NOTICE
+          git commit -m "chore: sync upstream humanize-korean $VERSION"
+          git push --force origin "$SYNC_BRANCH"
+
+          PR_NUMBER="$(gh pr list --head "$SYNC_BRANCH" --state open --json number --jq '.[0].number')"
+          TITLE="chore: sync upstream humanize-korean $VERSION"
+          BODY="Upstream humanize-korean $VERSION ($COMMIT). Full test, typecheck, upstream verification, and pack check passed in this run."
+          if [ -n "$PR_NUMBER" ]; then
+            gh pr edit "$PR_NUMBER" --title "$TITLE" --body "$BODY"
+          else
+            gh pr create --base main --head "$SYNC_BRANCH" --title "$TITLE" --body "$BODY"
+          fi
