@@ -4,6 +4,10 @@
   "description": "OpenCode port of the humanize-korean skill: remove Korean AI-writing tells with the upstream light/standard/heavy pipeline.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ludens/opencode-humanize-korean.git"
+  },
   "exports": {
     ".": "./src/index.ts"
   },
