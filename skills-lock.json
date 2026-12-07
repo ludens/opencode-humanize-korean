@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "github-actions": {
+      "commit": "ab6b524b1befcfb67497affc7d99e4f3d69f0eb0",
+      "computedHash": "71151adc4d7d8d0991cfb2d6784242cb177a54c8de83b53d9b5cd806cc7921e7",
+      "skillPath": "skills/github-actions/SKILL.md",
+      "source": "DaleStudy/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
