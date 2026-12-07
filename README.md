@@ -12,11 +12,20 @@
 
 ## 설치
 
+npm에 공개된 패키지를 OpenCode CLI로 전역 설치한다.
+
 ```bash
-npm install opencode-humanize-korean
+opencode plugin add opencode-humanize-korean
 ```
 
-`opencode.jsonc`에 플러그인을 등록한다.
+업데이트를 따라가려면 `@latest`를 붙이고, 버전을 고정하려면 정확한 버전을 지정한다.
+
+```bash
+opencode plugin add opencode-humanize-korean@latest
+opencode plugin add opencode-humanize-korean@2.4.8-2
+```
+
+`python`, `workspace`, `strict` 같은 옵션이 필요하면 CLI 대신 `opencode.jsonc`의 `plugins` 항목에 객체로 등록한다. 프로젝트에만 적용하려면 프로젝트 설정에, 모든 프로젝트에 적용하려면 전역 설정에 넣는다.
 
 ```jsonc
 {
@@ -32,6 +41,13 @@ npm install opencode-humanize-korean
     }
   ]
 }
+```
+
+설치 상태 확인과 업데이트:
+
+```bash
+opencode plugin list
+opencode plugin update opencode-humanize-korean
 ```
 
 개발 중에는 로컬 경로를 쓸 수 있다.
