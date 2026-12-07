@@ -34,8 +34,8 @@
     "@opencode/plugin": "2.4.5"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
-    "typescript": "^5.7.0"
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": ">=22"
