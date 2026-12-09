@@ -23,6 +23,7 @@ Integration tests require `python3`. They execute the real vendored Python scrip
 - All file writes stay inside a run directory. Validate `run_id` (`^[A-Za-z0-9._-]+$`) and paths; `src/workspace.ts` and `src/tools/common.ts` own this.
 - Use explicit `.ts` extensions in relative imports. Tests run on Node, the plugin runs on Bun.
 - Do not commit `__pycache__`, `*.pyc`, `_workspace/`, or `*.tgz`. Tool execution sets `PYTHONDONTWRITEBYTECODE=1`.
+- Direct pushes to `main` are rejected by a repository ruleset (verified 2026-12: push declined due to repository rule violations). Land every change via a branch + PR (squash merge).
 
 ## Architecture
 
