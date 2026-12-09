@@ -33,6 +33,10 @@
   "dependencies": {
     "@opencode/plugin": "2.4.5"
   },
+  "overrides": {
+    "minimatch": "^11.0.12",
+    "glob": "^15.0.3"
+  },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "typescript": "^7.0.2"
