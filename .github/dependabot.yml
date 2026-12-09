@@ -13,6 +13,10 @@ updates:
     # Skip tar updates until pacote ships tar 8 support.
     ignore:
       - dependency-name: "tar"
+      # cross-spawn: patched only in 8.0.0, which drops the default export
+      # @opencode/util's spawner imports (verified load failure). Skip until
+      # util supports the cross-spawn 8 shape.
+      - dependency-name: "cross-spawn"
 
   - package-ecosystem: github-actions
     directory: "/"
