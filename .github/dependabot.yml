@@ -8,6 +8,11 @@ updates:
     groups:
       npm-dev:
         dependency-type: development
+    # tar has no patched 7.x, and forcing tar 8 via overrides breaks pacote
+    # (21 and 22 both crash in extract on the tar 8 stream API; verified).
+    # Skip tar updates until pacote ships tar 8 support.
+    ignore:
+      - dependency-name: "tar"
 
   - package-ecosystem: github-actions
     directory: "/"
