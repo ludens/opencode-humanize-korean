@@ -109,7 +109,7 @@ test("gate exit 1 warns but still allows adoption", async () => {
     const prepared = parse((await prepareTool(h.config).execute({ text: SAMPLE }, h.context)).content)
     writeFileSync(
       join(prepared.run_dir, "final.md"),
-      "AI 기술은 빠르게 성장한다. 사회는 크게 변한다. 그래서 준비가 필요하다. 결국 AI는 중요한 부분이 될 것이다.",
+      "머신러닝의 진화 속도는 상상을 초월한다. 그 여파로 사회 구조가 빠르게 흔들린다. 따라서 촘촘한 대비책을 지금 세워야 한다. 결국 인공지능은 삶의 핵심 축이 될 전망이다. 전문가들도 같은 진단을 내놓는다.",
       "utf8",
     )
     const gate = parse((await gateTool(h.config).execute({ run_id: prepared.run_id }, h.context)).content)

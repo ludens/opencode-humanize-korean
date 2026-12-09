@@ -156,9 +156,13 @@ _DEONTIC_STEM = "".join(
     and _JUNG[(c // 28) % 21] in {"ㅏ", "ㅐ", "ㅓ", "ㅔ", "ㅕ", "ㅘ", "ㅙ", "ㅚ", "ㅝ", "ㅞ"}
 )
 
+# 꼬리는 활용형을 하나씩 적는다. 문장 병합으로 종결형이 연결형("지켜야 하므로·하지만")이
+# 되면 서법이 살아 있는데도 소실로 판정됐다(P5 거짓 FAIL). 한 음절 통째(`[하합했해…]`)로
+# 받으면 '-아야' 조건 뒤의 명사("가봐야 하늘이", "봐야 한국의")까지 세므로 쓰지 않는다.
 DEONTIC_RE = _re.compile(
     rf"[{_DEONTIC_STEM}]야\s*(?:한다|합니다|했다|하며|하고|하는|할|함"
-    r"|했어요|했어|해요|해서|해도|하지요|하죠|해)"
+    r"|했어요|했어|해요|해서|해도|하지요|하죠|해"
+    r"|하므로|하지만|하면|하겠|하기|하였|하여)"
     rf"|[{_DEONTIC_STEM}]야만"
     r"|필요가\s*있"
     r"|필요하다|필요합니다"
@@ -194,7 +198,9 @@ DEONTIC_RE = _re.compile(
 #  (2) **일반 명사·동사로도 흔한 말** — 견해·관측·이르다("견해차", "관측 장비", "합의에 이르다").
 #      실측에서 과탐이었다.
 HEDGE_RE = _re.compile(
-    r"수\s*(?:있다|있습니다|있을)"
+    # '수 있'은 활용형 전부를 센다 — 종결형만 세면 병합·관형화("수 있으며", "수 있는 결정")가
+    # 완곡을 지킨 문장인데도 소실로 판정되고 복원기가 정상 윤문을 되돌렸다.
+    r"수\s*있"
     r"|것으로\s*(?:보인다|보입니다|전망|판단|추정|알려)"
     # 맨몸 "가능성"은 복합명사에 걸린다("성장 가능성 평가 지표"). 조사가 붙은 형태만.
     r"|가능성[이도은을에]"
@@ -289,13 +295,14 @@ def main(argv: list[str] | None = None) -> int:
 
     # --- P0 문자율 (기존 verify_change_rate.py와 동일 판정) ---------------
     rate = _m.change_rate(before, after, ignore_markup=args.ignore_markup)
-    abort = rate >= _m.CHANGE_RATE_ABORT
-    if _m.CHANGE_RATE_WARN <= rate < _m.CHANGE_RATE_ABORT:
+    warn_th, abort_th = _m.change_rate_thresholds(before)  # 짧은 글은 임계를 올린다
+    abort = rate >= abort_th
+    if warn_th <= rate < abort_th:
         warn = True
     scope = "본문만 (마크업 제외)" if args.ignore_markup else "전문"
     if abort:
         p0_verdict = "ABORT — 강제 중단. 윤문본 채택 금지"
-    elif rate >= _m.CHANGE_RATE_WARN:
+    elif rate >= warn_th:
         p0_verdict = "WARN — 과윤문 경고"
     else:
         p0_verdict = "OK"
@@ -303,7 +310,7 @@ def main(argv: list[str] | None = None) -> int:
         "rate": round(rate, 4), "scope": scope, "verdict": p0_verdict,
     }
     print(f"[P0 문자율] {rate * 100:.1f}% [{scope}] — {p0_verdict} "
-          f"(경고 {_m.CHANGE_RATE_WARN * 100:.0f}% / 중단 {_m.CHANGE_RATE_ABORT * 100:.0f}%)")
+          f"(경고 {warn_th * 100:.0f}% / 중단 {abort_th * 100:.0f}%)")
 
     # --- P1 목표 달성 (before z > +2.0인 어휘 S1 지표) --------------------
     try:

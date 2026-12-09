@@ -1,6 +1,6 @@
 {
   "name": "opencode-humanize-korean",
-  "version": "2.4.8-2",
+  "version": "2.5.4-1",
   "description": "OpenCode port of the humanize-korean skill: remove Korean AI-writing tells with the upstream light/standard/heavy pipeline.",
   "type": "module",
   "license": "MIT",
@@ -27,8 +27,8 @@
   },
   "humanizeUpstream": {
     "repo": "epoko77-ai/im-not-ai",
-    "version": "2.4.8",
-    "commit": "e9793d75a584169108906ee5f7332b27898efef4"
+    "version": "2.5.4",
+    "commit": "06e8c3d63007343b04bc2640420b551dce3d27c0"
   },
   "dependencies": {
     "@opencode/plugin": "2.4.5"
