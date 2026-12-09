@@ -5,6 +5,8 @@ coverage/
 __pycache__/
 *.pyc
 .DS_Store
+.agents/
+.hermes/
 .env
 .env.*
 !.env.example
