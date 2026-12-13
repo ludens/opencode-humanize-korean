@@ -10,7 +10,7 @@
 - Python 3.10+ (`python3`). upstream 스크립트는 표준 라이브러리만 쓴다.
 - 별도 런타임 다운로드 없음. upstream은 패키지에 vendoring되어 있다.
 
-## 설치
+## Install
 
 npm에 공개된 패키지를 OpenCode CLI로 전역 설치한다.
 
