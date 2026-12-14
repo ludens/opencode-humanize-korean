@@ -32,7 +32,7 @@
     "commit": "06e8c3d63007343b04bc2640420b551dce3d27c0"
   },
   "dependencies": {
-    "@opencode/plugin": "2.4.5"
+    "@opencode/plugin": "2.5.1"
   },
   "overrides": {
     "minimatch": "^11.0.12",
