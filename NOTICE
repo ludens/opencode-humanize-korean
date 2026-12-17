@@ -4,7 +4,7 @@ Unofficial OpenCode port of the humanize-korean skill.
 Upstream
 - Repository: https://github.com/epoko77-ai/im-not-ai
 - Version: 2.5.4
-- Commit: 06e8c3d63007343b04bc2640420b551dce3d27c0
+- Commit: 2b38e63cbb48ac23d2909bce6d8206e214f90b20
 - License: MIT (see LICENSE and upstream/LICENSE)
 
 What is vendored
