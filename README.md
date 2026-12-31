@@ -1,5 +1,7 @@
 # opencode-humanize-korean
 
+> **보관 안내:** 이 저장소는 더 이상 유지보수하지 않습니다. OpenCode에서는 [im-not-ai OCX](https://im-not-ai-ocx.illuwa.click)를 사용해 주세요.
+
 [im-not-ai](https://github.com/epoko77-ai/im-not-ai)의 `humanize-korean` 스킬을 OpenCode V2 서버 플러그인으로 옮긴 **비공식 포트**다. 한글 AI 티(번역투·기계적 병렬·관용구·피동 남용 등)를 제거하고 문체와 리듬만 다듬는다.
 
 > Upstream 공식 지원 런타임은 Claude Code, GitHub Copilot CLI, Codex CLI, Gemini CLI다. 이 프로젝트는 upstream 제작자와 무관하며 공식 지원으로 오인해서는 안 된다.
