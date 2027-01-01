@@ -1,6 +1,6 @@
 {
   "name": "opencode-humanize-korean",
-  "version": "2.5.4-2",
+  "version": "2.5.4-3",
   "description": "OpenCode port of the humanize-korean skill: remove Korean AI-writing tells with the upstream light/standard/heavy pipeline.",
   "keywords": [
     "opencode-plugin"
