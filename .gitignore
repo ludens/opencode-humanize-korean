@@ -5,7 +5,12 @@ coverage/
 __pycache__/
 *.pyc
 .DS_Store
-.agents/
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/pr-to-release/
+.agents/skills/pr-to-release/*
+!.agents/skills/pr-to-release/SKILL.md
 .hermes/
 .env
 .env.*
